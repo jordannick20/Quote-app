@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
+using QuoteGeneratorAPI.Models;
+using System.Text.Json;
+using MySqlConnector;
 
 namespace quoteGeneratorAPI.Controllers;
 
@@ -14,14 +17,35 @@ public class QuoteAPIController : ControllerBase
     // set to get instead of HttpPost
     [HttpGet]
     // the URL routing - Web APIs must have one
-    [Route("data/")]
-    public ActionResult<List<string>> Get()
+    [Route("quotes")]
+    public ActionResult<List<Quote>> Get()
     {
-        // for this action method to return JSON, you only need to have it return a List of data
-        // this test List is an example only!
-        List<string> test = new List<string>() { "hello", "world", "with", "json" };
+        string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
-        // test this out by hitting http://localhost:5011/data
-        return test;
+        List<Quote> quotes = new();
+
+        using var connection = new MySqlConnection(CONNECTION_STRING);
+        {
+            connection.Open();
+
+            using var command = connection.CreateCommand();
+            command.CommandText = "SELECT * FROM tblQuote";
+
+            using var reader = command.ExecuteReader();
+            {
+                while (reader.Read())
+                {
+                    quotes.Add(new Quote
+                    {
+                        Id = reader.GetInt32("id"),
+                        Author = reader.GetString("author"),
+                        QuoteText = reader.GetString("quote"),
+                        Permalink = reader.GetString("permalink"),
+                        Image = reader.GetString("image")
+                    });
+                }
+            }
+        }
+        return quotes;
     }
 }

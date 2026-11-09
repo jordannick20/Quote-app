@@ -1,12 +1,16 @@
 namespace QuoteGeneratorAPI.Models;
 
-public class MyModel
+
+
+public class Quote
 {
+    public string Author { get; set; }
+    public int Id { get; set; }
+    public string QuoteText { get; set; }
+    public string Permalink { get; set; }
 
-    public MyModel()
-    {
-
-    }
-
+    public string Image { get; set; }
 }
+
+
 
