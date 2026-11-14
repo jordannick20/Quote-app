@@ -43,7 +43,9 @@
             @foreach (var quote in Model.Quotes)
             {
                 <option value="@quote.Id">
-                    @quote.QuoteText?.Substring(0, Math.Min(100, quote.QuoteText.Length))
+                    @(quote.QuoteText?.Length > 100
+                        ? quote.QuoteText.Substring(0, 100)
+                        : quote.QuoteText)
                 </option>
             }
         </select>

@@ -48,4 +48,27 @@ public class QuoteAPIController : ControllerBase
         }
         return quotes;
     }
+    [HttpDelete]
+    [Route("quotes/{id}")]
+    public ActionResult Delete(int id)
+    {
+        string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
+
+        using var connection = new MySqlConnection(CONNECTION_STRING);
+
+        connection.Open();
+
+        using var command = connection.CreateCommand();
+        command.CommandText = "DELETE FROM tblQuote WHERE id = @id";
+        command.Parameters.AddWithValue("@id", id);
+
+        int rowsAffected = command.ExecuteNonQuery();
+
+        if (rowsAffected > 0)
+        {
+            return Ok();
+        }
+
+        return NotFound();
+    }
 }

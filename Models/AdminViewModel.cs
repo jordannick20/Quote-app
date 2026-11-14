@@ -8,7 +8,7 @@ public class AdminViewModel
     public int Id { get; set; }
 
     [Required]
-    [StringLength(100)]
+    [MaxLength(100)]
     public string? Author { get; set; }
 
     [Required]
@@ -20,7 +20,8 @@ public class AdminViewModel
     [Required]
     public IFormFile? ImageFile { get; set; }
 
-    public int SelectedQuoteId { get; set; }
+    public int? SelectedQuoteId { get; set; }
 
     public List<Quote> Quotes { get; set; } = new();
+
 }
