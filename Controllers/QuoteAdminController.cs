@@ -55,6 +55,8 @@ public class QuoteAdminController : Controller
 
         command.ExecuteNonQuery();
 
+        TempData["Delete"] = "Delete successful";
+
         return RedirectToAction("Index");
     }
 

@@ -40,6 +40,10 @@
             </div>
         </form>
         <div class="mb-2 pt-3">Delete Quote</div>
+        @if (TempData["Delete"] != null)
+        {
+            <span class="text-info"> @TempData["Delete"]</span>
+        }
 
         <form asp-controller="QuoteAdmin" asp-action="Delete" method="post">
             <select asp-for="SelectedQuoteId" class="mb-3">

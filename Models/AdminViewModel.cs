@@ -39,18 +39,15 @@ public class AdminViewModel
     public const int ERROR_NAME_LENGTH = 3;
     public const int ERROR_SAVE = 4;
     public const int SUCCESS = 5;
-    private const int UPLOADLIMIT = 4194304;
+    private const int UPLOADLIMIT = 4000000;
 
     private string _targetFolder = string.Empty;
-    // path to the upload folder
     private string _fullPath = string.Empty;
 
     public AdminViewModel(IWebHostEnvironment env, string targetFolder)
     {
-        // initialization
         _targetFolder = targetFolder;
 
-        // check to see if web app's root folder has an "uploads" folder - if not create it
         _fullPath = Path.Combine(env.WebRootPath, _targetFolder);
 
         if (!Directory.Exists(_fullPath))
@@ -61,22 +58,18 @@ public class AdminViewModel
 
     public int Upload(IFormFile file)
     {
-        // If no file is found don't do anything
         if (file != null)
         {
-            // checking to see what type of file has been uploaded
             string contentType = file.ContentType;
 
             if ((contentType == "image/png") || (contentType == "image/jpeg") || (contentType == "image/gif"))
             {
 
-                // getting the size of the file
                 long size = file.Length;
 
                 if ((size > 0) && (size < UPLOADLIMIT))
                 {
 
-                    // grab filename of selected file
                     string filename = Path.GetFileName(file.FileName);
 
                     // check to make sure filename is under 100 characters
@@ -115,10 +108,9 @@ public class AdminViewModel
                 return AdminViewModel.ERROR_TYPE;
             }
         }
-        else
-        {
-            return AdminViewModel.ERROR_NO_FILE;
-        }
+
+        return AdminViewModel.ERROR_NO_FILE;
+
     }
 
 }
