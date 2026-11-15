@@ -5,7 +5,7 @@
         <h4>Quote App</h4>
         <div class="mb-2">Enter data for a new Quote:</div>
 
-        <form method="post" asp-controller="Home" asp-action="Add">
+        <form method="post" asp-controller="QuoteAdmin" asp-action="AddQuote" enctype="multipart/form-data">
             <div class="mb-3">
                 <label>Author</label>
                 <input type="text" asp-for="Author" class="form-control" />
@@ -26,7 +26,7 @@
 
             <div class="mb-3">
                 <label>Image</label>
-                <input type="text" asp-for="ImageFile" class="form-control" maxlength="100" />
+                <input type="file" asp-for="ImageFile" class="form-control">
                 <span asp-validation-for="ImageFile" class="text-danger"></span>
             </div>
 
@@ -37,22 +37,23 @@
         </form>
         <div class="mb-2 pt-3">Delete Quote</div>
 
-        <select asp-for="SelectedQuoteId" class="mb-3">
-            <option value="">Choose a quote...</option>
+        <form asp-controller="QuoteAdmin" asp-action="Delete" method="post">
+            <select asp-for="SelectedQuoteId" class="mb-3">
+                <option value="">Choose a quote...</option>
 
-            @foreach (var quote in Model.Quotes)
-            {
-                <option value="@quote.Id">
-                    @(quote.QuoteText?.Length > 100
-                        ? quote.QuoteText.Substring(0, 100)
-                        : quote.QuoteText)
-                </option>
-            }
-        </select>
+                @foreach (var quote in Model.Quotes)
+                {
+                    <option value="@quote.Id">
+                        @(quote.QuoteText?.Length > 100
+                            ? quote.QuoteText.Substring(0, 100)
+                            : quote.QuoteText)
+                    </option>
+                }
+            </select>
 
-        <div class="mb-3">
-            <button type="submit" class="btn btn-primary">Delete</button>
-        </div>
-
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Delete</button>
+            </div>
+        </form>
     </div>
 </div>

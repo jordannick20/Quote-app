@@ -7,11 +7,12 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET time_zone = "+00:00";
 
 CREATE TABLE IF NOT EXISTS `tblQuote` (
-    `id` INT PRIMARY KEY,
+    `id` int NOT NULL AUTO_INCREMENT,
     `author` VARCHAR(100) NOT NULL,
     `quote` TEXT NOT NULL,
     `permalink` VARCHAR(100) NOT NULL,
     `image` VARCHAR(100) NOT NULL
+    PRIMARY KEY (id)
 );
 
 --

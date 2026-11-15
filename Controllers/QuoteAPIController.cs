@@ -17,8 +17,8 @@ public class QuoteAPIController : ControllerBase
     // set to get instead of HttpPost
     [HttpGet]
     // the URL routing - Web APIs must have one
-    [Route("quotes")]
-    public ActionResult<List<Quote>> Get()
+    [Route("/quotes/{count}")]
+    public ActionResult<List<Quote>> Get(int count)
     {
         string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
@@ -29,7 +29,9 @@ public class QuoteAPIController : ControllerBase
             connection.Open();
 
             using var command = connection.CreateCommand();
-            command.CommandText = "SELECT * FROM tblQuote";
+            command.CommandText = @"SELECT * FROM tblQuote LIMIT @count";
+
+            command.Parameters.AddWithValue("@count", count);
 
             using var reader = command.ExecuteReader();
             {
@@ -46,29 +48,6 @@ public class QuoteAPIController : ControllerBase
                 }
             }
         }
-        return quotes;
-    }
-    [HttpDelete]
-    [Route("quotes/{id}")]
-    public ActionResult Delete(int id)
-    {
-        string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
-
-        using var connection = new MySqlConnection(CONNECTION_STRING);
-
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-        command.CommandText = "DELETE FROM tblQuote WHERE id = @id";
-        command.Parameters.AddWithValue("@id", id);
-
-        int rowsAffected = command.ExecuteNonQuery();
-
-        if (rowsAffected > 0)
-        {
-            return Ok();
-        }
-
-        return NotFound();
+        return Ok(quotes);
     }
 }
