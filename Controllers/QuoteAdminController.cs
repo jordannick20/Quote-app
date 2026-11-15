@@ -58,8 +58,21 @@ public class QuoteAdminController : Controller
         return RedirectToAction("Index");
     }
 
-    public ActionResult AddQuote(AdminViewModel model)
+    public IActionResult AddQuote()
     {
+        AdminViewModel quote = new AdminViewModel();
+
+        return View(quote);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult> AddQuote(AdminViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View("Index", model);
+        }
+
         string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
@@ -78,7 +91,27 @@ public class QuoteAdminController : Controller
         command.Parameters.AddWithValue("@permalink", model.Permalink);
         command.Parameters.AddWithValue("@image", model.ImageFile?.FileName);
 
+        int result = model.Upload(model.ImageFile);
+
+        if (result != AdminViewModel.SUCCESS)
+        {
+
+            if (result == 0)
+                TempData["message"] = "Error no file";
+            if (result == 1)
+                TempData["message"] = "Wrong file type";
+            if (result == 2)
+                TempData["message"] = "Error file to big";
+            if (result == 3)
+                TempData["message"] = "Error name to long";
+            if (result == 4)
+                TempData["message"] = "Error no file";
+
+            return RedirectToAction("Index");
+        }
         command.ExecuteNonQuery();
+
+        TempData["message"] = "Quote Successfully added";
 
         return RedirectToAction("Index");
     }

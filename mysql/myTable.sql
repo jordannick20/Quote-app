@@ -5,7 +5,7 @@
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET time_zone = "+00:00";
-
+ 
 CREATE TABLE IF NOT EXISTS `tblQuote` (
     `id` int NOT NULL AUTO_INCREMENT,
     `author` VARCHAR(100) NOT NULL,

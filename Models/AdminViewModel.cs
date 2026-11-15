@@ -21,9 +21,12 @@ public class AdminViewModel
     public string? QuoteText { get; set; }
 
     [Url]
+    [Required]
     [MaxLength(100)]
     public string? Permalink { get; set; }
 
+
+    [Required]
     public IFormFile? ImageFile { get; set; }
 
     public int? SelectedQuoteId { get; set; }

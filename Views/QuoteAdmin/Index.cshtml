@@ -28,6 +28,10 @@
                 <label>Image</label>
                 <input type="file" asp-for="ImageFile" class="form-control">
                 <span asp-validation-for="ImageFile" class="text-danger"></span>
+                @if (TempData["message"] != null)
+                {
+                    <span class="text-info"> @TempData["message"] </span>
+                }
             </div>
 
             <div class="mb-3">
