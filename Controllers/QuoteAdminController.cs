@@ -91,7 +91,7 @@ public class QuoteAdminController : Controller
         command.Parameters.AddWithValue("@author", model.Author);
         command.Parameters.AddWithValue("@quote", model.QuoteText);
         command.Parameters.AddWithValue("@permalink", model.Permalink);
-        command.Parameters.AddWithValue("@image", model.ImageFile?.FileName);
+        command.Parameters.AddWithValue("@image", model.UploadedFilename);
 
         int result = model.Upload(model.ImageFile);
 
@@ -107,7 +107,7 @@ public class QuoteAdminController : Controller
             if (result == 3)
                 TempData["message"] = "Error name to long";
             if (result == 4)
-                TempData["message"] = "Error no file";
+                TempData["message"] = "Error Save";
 
             return RedirectToAction("Index");
         }

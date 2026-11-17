@@ -15,7 +15,6 @@ public class Quote
 
     public string? Image { get; set; }
 
-
 }
 
 

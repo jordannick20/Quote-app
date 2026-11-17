@@ -29,7 +29,7 @@ public class QuoteAPIController : ControllerBase
             connection.Open();
 
             using var command = connection.CreateCommand();
-            command.CommandText = @"SELECT * FROM tblQuote LIMIT @count";
+            command.CommandText = @"SELECT *FROM tblQuote ORDER BY RAND() LIMIT @count";
 
             command.Parameters.AddWithValue("@count", count);
 

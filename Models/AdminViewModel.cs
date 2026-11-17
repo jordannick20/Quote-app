@@ -21,7 +21,6 @@ public class AdminViewModel
     public string? QuoteText { get; set; }
 
     [Url]
-    [Required]
     [MaxLength(100)]
     public string? Permalink { get; set; }
 
@@ -30,6 +29,8 @@ public class AdminViewModel
     public IFormFile? ImageFile { get; set; }
 
     public int? SelectedQuoteId { get; set; }
+
+    public string? UploadedFilename { get; set; }
 
     public List<Quote> Quotes { get; set; } = new();
 
@@ -72,24 +73,31 @@ public class AdminViewModel
 
                     string filename = Path.GetFileName(file.FileName);
 
+
                     // check to make sure filename is under 100 characters
                     if (filename.Length <= 100)
                     {
-                        FileStream stream = new FileStream(Path.Combine(_fullPath, filename), FileMode.Create);
+
+                        string uniqueFilename = DateTime.Now.Ticks.ToString() + Path.GetExtension(filename);
+
+                        UploadedFilename = uniqueFilename;
+
 
                         //Waiting for the file to be written to the server
                         try
                         {
+                            FileStream stream = new FileStream(Path.Combine(_fullPath, uniqueFilename), FileMode.Create);
+
                             file.CopyTo(stream);
 
-                            stream.Close();
+
 
                             return AdminViewModel.SUCCESS;
                         }
                         catch
                         {
                             // if error occurs while uploading then return false;
-                            stream.Close();
+
                             return AdminViewModel.ERROR_SAVE;
                         }
                     }
