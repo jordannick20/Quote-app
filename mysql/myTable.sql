@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `tblQuote` (
     `id` int NOT NULL AUTO_INCREMENT,
     `author` VARCHAR(100) NOT NULL,
     `quote` TEXT NOT NULL,
-    `permalink` VARCHAR(100) NOT NULL,
+    `permalink` VARCHAR(100) NULL,
     `image` VARCHAR(100) NOT NULL
     PRIMARY KEY (id)
 );

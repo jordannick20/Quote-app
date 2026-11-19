@@ -41,6 +41,7 @@ public class QuoteAdminController : Controller
         return View(model);
     }
 
+    [HttpPost]
     public ActionResult Delete(AdminViewModel model)
     {
         string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
@@ -88,11 +89,6 @@ public class QuoteAdminController : Controller
         VALUES
         (@author, @quote, @permalink, @image)";
 
-        command.Parameters.AddWithValue("@author", model.Author);
-        command.Parameters.AddWithValue("@quote", model.QuoteText);
-        command.Parameters.AddWithValue("@permalink", model.Permalink);
-        command.Parameters.AddWithValue("@image", model.UploadedFilename);
-
         int result = model.Upload(model.ImageFile);
 
         if (result != AdminViewModel.SUCCESS)
@@ -111,6 +107,12 @@ public class QuoteAdminController : Controller
 
             return RedirectToAction("Index");
         }
+
+        command.Parameters.AddWithValue("@author", model.Author);
+        command.Parameters.AddWithValue("@quote", model.QuoteText);
+        command.Parameters.AddWithValue("@permalink", model.Permalink);
+        command.Parameters.AddWithValue("@image", model.UploadedFilename);
+
         command.ExecuteNonQuery();
 
         TempData["message"] = "Quote Successfully added";

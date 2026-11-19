@@ -11,7 +11,7 @@ public class Quote
 
     public string? QuoteText { get; set; }
 
-    public string? Permalink { get; set; }
+    public string Permalink { get; set; }
 
     public string? Image { get; set; }
 
