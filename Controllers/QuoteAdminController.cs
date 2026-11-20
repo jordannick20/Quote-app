@@ -15,28 +15,9 @@ public class QuoteAdminController : Controller
 
     public IActionResult Index()
     {
-        string CONNECTION_STRING =
-            "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
-
         AdminViewModel model = new(_environment, "uploads");
 
-        using var connection = new MySqlConnection(CONNECTION_STRING);
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT id, quote FROM tblQuote";
-
-        using var reader = command.ExecuteReader();
-
-        while (reader.Read())
-        {
-            model.Quotes.Add(new Quote
-            {
-                Id = reader.GetInt32("id"),
-                QuoteText = reader.GetString("quote")
-
-            });
-        }
+        model.LoadQuotes();
 
         return View(model);
     }
@@ -73,6 +54,7 @@ public class QuoteAdminController : Controller
     {
         if (!ModelState.IsValid)
         {
+            model.LoadQuotes();
             return View("Index", model);
         }
 

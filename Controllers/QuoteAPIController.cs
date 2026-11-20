@@ -42,7 +42,7 @@ public class QuoteAPIController : ControllerBase
                         Id = reader.GetInt32("id"),
                         Author = reader.GetString("author"),
                         QuoteText = reader.GetString("quote"),
-                        Permalink = reader.GetString("permalink"),
+                        Permalink = reader.IsDBNull(reader.GetOrdinal("permalink")) ? "" : reader.GetString("permalink"),
                         Image = reader.GetString("image")
                     });
                 }
