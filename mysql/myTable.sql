@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS `tblQuote` (
     `author` VARCHAR(100) NOT NULL,
     `quote` TEXT NOT NULL,
     `permalink` VARCHAR(100) NULL,
-    `image` VARCHAR(100) NOT NULL
+    `image` VARCHAR(100) NOT NULL,
     PRIMARY KEY (id)
 );
 
