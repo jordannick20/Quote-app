@@ -25,17 +25,45 @@ public class QuoteAdminController : Controller
     [HttpPost]
     public ActionResult Delete(AdminViewModel model)
     {
-        string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
+        string CONNECTION_STRING =
+            "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
-
         connection.Open();
 
-        using var command = connection.CreateCommand();
-        command.CommandText = "DELETE FROM tblQuote WHERE id = @id";
-        command.Parameters.AddWithValue("@id", model.SelectedQuoteId);
+        string? imageFile = null;
 
-        command.ExecuteNonQuery();
+        using (var selectCommand = connection.CreateCommand())
+        {
+            selectCommand.CommandText =
+                "SELECT image FROM tblQuote WHERE id = @id";
+
+            selectCommand.Parameters.AddWithValue("@id",
+                model.SelectedQuoteId);
+
+            imageFile = selectCommand.ExecuteScalar()?.ToString();
+        }
+
+        using (var deleteCommand = connection.CreateCommand())
+        {
+            deleteCommand.CommandText =
+                "DELETE FROM tblQuote WHERE id = @id";
+
+            deleteCommand.Parameters.AddWithValue("@id",
+                model.SelectedQuoteId);
+
+            deleteCommand.ExecuteNonQuery();
+        }
+
+        if (!string.IsNullOrEmpty(imageFile))
+        {
+            string filePath = Path.Combine(Directory.GetCurrentDirectory(), imageFile);
+
+            if (System.IO.File.Exists(filePath))
+            {
+                System.IO.File.Delete(filePath);
+            }
+        }
 
         TempData["Delete"] = "Delete successful";
 

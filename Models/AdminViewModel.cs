@@ -83,11 +83,10 @@ public class AdminViewModel
 
                         UploadedFilename = uniqueFilename;
 
-
                         //Waiting for the file to be written to the server
                         try
                         {
-                            FileStream stream = new FileStream(Path.Combine(_fullPath, uniqueFilename), FileMode.Create);
+                            using FileStream stream = new FileStream(Path.Combine(_fullPath, uniqueFilename), FileMode.Create);
 
                             file.CopyTo(stream);
 
