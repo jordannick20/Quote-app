@@ -23,13 +23,13 @@ public class QuoteAdminController : Controller
     }
 
     [HttpPost]
-    public ActionResult Delete(AdminViewModel model)
+    public async Task<ActionResult> Delete(AdminViewModel model)
     {
         string CONNECTION_STRING =
             "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
-        connection.Open();
+        await connection.OpenAsync();
 
         string? imageFile = null;
 
@@ -52,7 +52,7 @@ public class QuoteAdminController : Controller
             deleteCommand.Parameters.AddWithValue("@id",
                 model.SelectedQuoteId);
 
-            deleteCommand.ExecuteNonQuery();
+            await deleteCommand.ExecuteNonQueryAsync();
         }
 
         if (!string.IsNullOrEmpty(imageFile))
@@ -90,7 +90,7 @@ public class QuoteAdminController : Controller
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
 
-        connection.Open();
+        await connection.OpenAsync();
 
         using var command = connection.CreateCommand();
         command.CommandText = @"
@@ -123,7 +123,7 @@ public class QuoteAdminController : Controller
         command.Parameters.AddWithValue("@permalink", model.Permalink);
         command.Parameters.AddWithValue("@image", model.UploadedFilename);
 
-        command.ExecuteNonQuery();
+        await command.ExecuteNonQueryAsync();
 
         TempData["message"] = "Quote Successfully added";
 

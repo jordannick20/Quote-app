@@ -18,7 +18,7 @@ public class QuoteAPIController : ControllerBase
     [HttpGet]
     // the URL routing - Web APIs must have one
     [Route("/quotes/{count}")]
-    public ActionResult<List<Quote>> Get(int count)
+    public async Task<ActionResult<List<Quote>>> Get(int count)
     {
         string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
@@ -26,16 +26,16 @@ public class QuoteAPIController : ControllerBase
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
         {
-            connection.Open();
+            await connection.OpenAsync();
 
             using var command = connection.CreateCommand();
             command.CommandText = @"SELECT *FROM tblQuote ORDER BY RAND() LIMIT @count";
 
             command.Parameters.AddWithValue("@count", count);
 
-            using var reader = command.ExecuteReader();
+            using var reader = await command.ExecuteReaderAsync();
             {
-                while (reader.Read())
+                while (await reader.ReadAsync())
                 {
                     quotes.Add(new Quote
                     {

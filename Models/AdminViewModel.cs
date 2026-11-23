@@ -120,20 +120,20 @@ public class AdminViewModel
         return AdminViewModel.ERROR_NO_FILE;
 
     }
-    public void LoadQuotes()
+    public async Task LoadQuotes()
     {
         string CONNECTION_STRING =
             "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
-        connection.Open();
+        await connection.OpenAsync();
 
         using var command = connection.CreateCommand();
         command.CommandText = "SELECT id, quote FROM tblQuote";
 
-        using var reader = command.ExecuteReader();
+        using var reader = await command.ExecuteReaderAsync();
 
-        while (reader.Read())
+        while (await reader.ReadAsync())
         {
             Quotes.Add(new Quote
             {
