@@ -64,15 +64,6 @@ public class QuoteAdminController : Controller
         return RedirectToAction("Index");
     }
 
-    public async Task<IActionResult> AddQuote()
-    {
-        AdminViewModel model = new AdminViewModel();
-
-        await model.LoadQuotes();
-
-        return View(model);
-    }
-
     [HttpPost]
     public async Task<ActionResult> AddQuote(AdminViewModel model)
     {
