@@ -88,7 +88,7 @@ public class QuoteAdminController : Controller
 
         int result = model.Upload(model.ImageFile);
 
-        if (result != AdminViewModel.SUCCESS)
+        if (result != 5)
         {
 
             if (result == 0)
