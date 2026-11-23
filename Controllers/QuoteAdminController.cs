@@ -6,16 +6,10 @@ namespace QuoteGeneratorAPI.Controllers;
 
 public class QuoteAdminController : Controller
 {
-    private readonly IWebHostEnvironment _environment;
-
-    public QuoteAdminController(IWebHostEnvironment environment)
-    {
-        _environment = environment;
-    }
 
     public async Task<IActionResult> Index()
     {
-        AdminViewModel model = new(_environment, "uploads");
+        AdminViewModel model = new AdminViewModel();
 
         await model.LoadQuotes();
 
@@ -72,7 +66,7 @@ public class QuoteAdminController : Controller
 
     public async Task<IActionResult> AddQuote()
     {
-        AdminViewModel model = new AdminViewModel(_environment, "uploads");
+        AdminViewModel model = new AdminViewModel();
 
         await model.LoadQuotes();
 
