@@ -21,7 +21,7 @@ public class AdminViewModel
     [Required]
     public string? QuoteText { get; set; }
 
-    [Url]
+    [Url(ErrorMessage = "Please enter a valid URL")]
     [MaxLength(100)]
     public string? Permalink { get; set; }
 
