@@ -13,11 +13,11 @@ public class QuoteAdminController : Controller
         _environment = environment;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
         AdminViewModel model = new(_environment, "uploads");
 
-        model.LoadQuotes();
+        await model.LoadQuotes();
 
         return View(model);
     }
@@ -70,11 +70,13 @@ public class QuoteAdminController : Controller
         return RedirectToAction("Index");
     }
 
-    public IActionResult AddQuote()
+    public async Task<IActionResult> AddQuote()
     {
-        AdminViewModel quote = new AdminViewModel();
+        AdminViewModel model = new AdminViewModel(_environment, "uploads");
 
-        return View(quote);
+        await model.LoadQuotes();
+
+        return View(model);
     }
 
     [HttpPost]
@@ -82,7 +84,7 @@ public class QuoteAdminController : Controller
     {
         if (!ModelState.IsValid)
         {
-            model.LoadQuotes();
+            await model.LoadQuotes();
             return View("Index", model);
         }
 

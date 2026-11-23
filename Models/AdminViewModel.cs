@@ -122,13 +122,17 @@ public class AdminViewModel
     }
     public async Task LoadQuotes()
     {
+        Quotes.Clear();
+
         string CONNECTION_STRING =
             "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
+
         await connection.OpenAsync();
 
         using var command = connection.CreateCommand();
+
         command.CommandText = "SELECT id, quote FROM tblQuote";
 
         using var reader = await command.ExecuteReaderAsync();
@@ -142,5 +146,4 @@ public class AdminViewModel
             });
         }
     }
-
 }
