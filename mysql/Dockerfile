@@ -4,8 +4,11 @@ WORKDIR /app
 # copy over the SQL file to the container for automatic seeding of the MySQL DB
 COPY . .
 
-RUN dotnet restore
-RUN dotnet publish -c Release -o out
+RUN ls -la
+
+
+RUN dotnet restore *.csproj
+RUN dotnet publish *.csproj -c Release -o out
 
 WORKDIR /app/out 
 
