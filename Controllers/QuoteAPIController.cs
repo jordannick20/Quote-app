@@ -20,7 +20,7 @@ public class QuoteAPIController : ControllerBase
     [Route("/quotes/{count}")]
     public async Task<ActionResult<List<Quote>>> Get(int count)
     {
-        string CONNECTION_STRING = "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
+        string CONNECTION_STRING = Environment.GetEnvironmentVariable("MYSQL_CONNECTION")!;
 
         List<Quote> quotes = new();
 

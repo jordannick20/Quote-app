@@ -124,8 +124,7 @@ public class AdminViewModel
     {
         Quotes.Clear();
 
-        string CONNECTION_STRING =
-            "Server=localhost;Database=app_db;Uid=root;Pwd=secret;";
+        string CONNECTION_STRING = Environment.GetEnvironmentVariable("MYSQL_CONNECTION")!;
 
         using var connection = new MySqlConnection(CONNECTION_STRING);
 
